@@ -265,32 +265,30 @@ function wireOpenButtons(container) {
   });
 }
 
-/* Selecting a department opens its resources in a panel directly
-   beneath the production cards — no jump to the library at the bottom. */
+/* Selecting a department focuses the page on that department only:
+   every other section hides until the selection is cleared. */
 function showDepartmentPanel(slug, division, production, department) {
-  const panel = $(slug + "-panel");
-  if (!panel) return;
   const results = state.resources.filter((r) =>
     r.division === division && r.production === production && r.department === department);
-  panel.innerHTML = `
-    <div class="dept-panel-head">
-      <div>
-        <h3>${escapeHtml(department)}</h3>
-        <p>${escapeHtml(division)} · ${escapeHtml(production)} — ${results.length === 1 ? "1 resource" : results.length + " resources"}</p>
-      </div>
-      <button type="button" class="dept-panel-close">Close</button>
-    </div>
-    ${results.length
-      ? `<div class="resource-grid">${results.map((r) => resourceCard(r, state.resources.indexOf(r))).join("")}</div>`
-      : `<div class="empty-state"><h3>Nothing here yet</h3><p>No resources have been published for ${escapeHtml(department)} yet. Check back soon.</p></div>`}`;
-  panel.hidden = false;
-  wireOpenButtons(panel);
-  panel.querySelector(".dept-panel-close").addEventListener("click", () => {
-    panel.hidden = true;
-    panel.innerHTML = "";
-    document.querySelectorAll(`.dept-select[data-slug="${slug}"]`).forEach((s) => { s.value = ""; });
-  });
-  panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  $("focus-breadcrumb").textContent = division + " · " + production;
+  $("focus-heading").textContent = department;
+  $("focus-count").textContent = results.length === 1 ? "1 resource" : results.length + " resources";
+  const body = $("focus-body");
+  body.innerHTML = results.length
+    ? `<div class="resource-grid">${results.map((r) => resourceCard(r, state.resources.indexOf(r))).join("")}</div>`
+    : `<div class="empty-state"><h3>Nothing here yet</h3><p>No resources have been published for ${escapeHtml(department)} yet. Check back soon, or clear the selection to browse everything.</p></div>`;
+  wireOpenButtons(body);
+  document.querySelectorAll(".hero, #everyone, #live-division, #content-division, #library")
+    .forEach((el) => { el.hidden = true; });
+  $("focus-view").hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function clearDepartmentFocus() {
+  $("focus-view").hidden = true;
+  document.querySelectorAll(".hero, #everyone, #live-division, #content-division, #library")
+    .forEach((el) => { el.hidden = false; });
+  document.querySelectorAll(".dept-select").forEach((s) => { s.value = ""; });
 }
 
 /* Resources for Everyone shows its two resources directly, in order:
@@ -448,6 +446,7 @@ $("brand-home").addEventListener("click", (event) => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 $("viewer-close").addEventListener("click", closeViewer);
+$("focus-clear").addEventListener("click", clearDepartmentFocus);
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !$("viewer").hidden) closeViewer();
 });

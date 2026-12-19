@@ -131,3 +131,7 @@ a{color:var(--gold-bright)}
 .dept-panel-close{flex:none;padding:10px 20px;border-radius:999px;border:1px solid var(--border);background:transparent;
   color:var(--gold-bright);font-size:14px;font-weight:700;font-family:var(--font-display);cursor:pointer}
 .dept-panel-close:hover{border-color:var(--gold)}
+
+.focus-view .dept-panel-head h2{margin:0 0 6px;font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.01em}
+.focus-view .eyebrow{margin-bottom:8px}
+[hidden]{display:none !important}

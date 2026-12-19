@@ -342,6 +342,20 @@ function renderEveryone() {
 }
 
 
+
+function youtubeVideoId(url) {
+  try {
+    const u = new URL(url);
+    if (u.hostname === "youtu.be") return u.pathname.slice(1) || "";
+    if (u.hostname.endsWith("youtube.com") || u.hostname.endsWith("youtube-nocookie.com")) {
+      if (u.pathname === "/watch") return u.searchParams.get("v") || "";
+      const m = u.pathname.match(/^\/(embed|shorts|live)\/([\w-]+)/);
+      if (m) return m[2];
+    }
+  } catch (e) { /* not a URL */ }
+  return "";
+}
+
 function resourceCard(resource, index) {
   const url = safeUrl(resource);
   const ext = fileExtension(url);
@@ -353,6 +367,8 @@ function resourceCard(resource, index) {
     action = `<button type="button" class="open-btn" data-open="${index}">Open resource</button>`;
   } else if (ext === "pdf") {
     action = `<a class="open-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener">Open PDF</a>`;
+  } else if (youtubeVideoId(url)) {
+    action = `<button type="button" class="open-btn" data-open="${index}">Watch video</button>`;
   } else if (resource.external_url && !resource.file) {
     action = `<a class="open-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener">Open resource</a>`;
   } else {
@@ -419,6 +435,25 @@ async function openHtmlResource(resource) {
   const download = $("viewer-download");
   download.href = url;
   frame.removeAttribute("srcdoc");
+  frame.removeAttribute("src");
+  const videoId = youtubeVideoId(url);
+  if (videoId) {
+    download.textContent = "Open on YouTube";
+    download.removeAttribute("download");
+    download.target = "_blank"; download.rel = "noopener";
+    frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation allow-popups");
+    frame.setAttribute("allow", "accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?rel=0";
+    status.textContent = "";
+    viewer.hidden = false;
+    document.body.style.overflow = "hidden";
+    return;
+  }
+  download.textContent = "Download";
+  download.setAttribute("download", "");
+  download.removeAttribute("target");
+  frame.setAttribute("sandbox", "allow-scripts allow-popups allow-modals");
+  frame.removeAttribute("allow");
   status.textContent = "Loading…";
   viewer.hidden = false;
   document.body.style.overflow = "hidden";
@@ -436,6 +471,7 @@ async function openHtmlResource(resource) {
 function closeViewer() {
   $("viewer").hidden = true;
   $("viewer-frame").removeAttribute("srcdoc");
+  $("viewer-frame").removeAttribute("src");
   document.body.style.overflow = "";
 }
 

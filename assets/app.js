@@ -39,24 +39,31 @@ const TAXONOMY = [
     productions: [
       {
         name: "Creative Production",
-        description: "Social media, web, photography, videography and design for everything CRC publishes.",
+        description: "Photography, videography, editing, social media and graphic design for everything CRC publishes.",
         departments: [
-          "Social Media Department",
-          "Web Design Department",
           "Photography Department",
           "Videography Department",
-          "Design / Creative Department"
+          "Editing Department",
+          "Social Media Department",
+          "Graphic Design Department"
         ]
       },
       {
         name: "Film Production",
-        description: "Camera, lighting, audio, hair & makeup and props for CRC films and productions.",
+        description: "Every department behind a CRC film — from production office and directing to post-production.",
         departments: [
+          "Production Department",
+          "Directing Department",
           "Camera Department",
           "Lighting Department",
+          "Grip Department",
           "Audio Department",
+          "Art Department",
+          "Costume Department",
           "Hair & Makeup Department",
-          "Props Department"
+          "Props Department",
+          "Locations Department",
+          "Post-Production Department"
         ]
       }
     ]
@@ -157,26 +164,25 @@ function renderDivisions() {
       <article class="production-card">
         <h3>${escapeHtml(prod.name)}</h3>
         <p class="prod-desc">${escapeHtml(prod.description)}</p>
-        <ul class="dept-list">
-          ${prod.departments.map((dept) => {
-            const count = countFor(div.division, prod.name, dept);
-            const label = count === 0 ? "Coming soon" : count === 1 ? "1 resource" : count + " resources";
-            return `<li><button type="button" class="dept-btn"
-              data-division="${escapeHtml(div.division)}"
-              data-production="${escapeHtml(prod.name)}"
-              data-department="${escapeHtml(dept)}">
-              <span>${escapeHtml(dept)}</span>
-              <span class="dept-count${count === 0 ? " zero" : ""}">${label}</span>
-            </button></li>`;
-          }).join("")}
-        </ul>
+        <label class="dept-picker">
+          <span>Choose a department</span>
+          <select class="dept-select" data-division="${escapeHtml(div.division)}" data-production="${escapeHtml(prod.name)}" aria-label="Choose a department in ${escapeHtml(prod.name)}">
+            <option value="">Select department…</option>
+            ${prod.departments.map((dept) => {
+              const count = countFor(div.division, prod.name, dept);
+              const label = count === 0 ? "coming soon" : count === 1 ? "1 resource" : count + " resources";
+              return `<option value="${escapeHtml(dept)}">${escapeHtml(dept)} — ${label}</option>`;
+            }).join("")}
+          </select>
+        </label>
       </article>`).join("");
   }
-  document.querySelectorAll(".dept-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.division = btn.dataset.division;
-      state.production = btn.dataset.production;
-      state.department = btn.dataset.department;
+  document.querySelectorAll(".dept-select").forEach((select) => {
+    select.addEventListener("change", () => {
+      if (!select.value) return;
+      state.division = select.dataset.division;
+      state.production = select.dataset.production;
+      state.department = select.value;
       state.query = "";
       $("search-input").value = "";
       syncFilterControls();

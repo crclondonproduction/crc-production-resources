@@ -89,14 +89,21 @@ collections:
                   - Broadcast Audio Department
                   - Broadcast Visuals Department
                   - Broadcast Lighting Department
-                  - Social Media Department
-                  - Web Design Department
                   - Photography Department
                   - Videography Department
-                  - Design / Creative Department
+                  - Editing Department
+                  - Social Media Department
+                  - Graphic Design Department
+                  - Production Department
+                  - Directing Department
                   - Camera Department
+                  - Grip Department
+                  - Art Department
+                  - Costume Department
                   - Hair & Makeup Department
                   - Props Department
+                  - Locations Department
+                  - Post-Production Department
               - label: Resource type
                 name: type
                 widget: select

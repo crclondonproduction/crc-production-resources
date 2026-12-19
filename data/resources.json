@@ -55,6 +55,28 @@
       "type": "Manual",
       "file": "/uploads/create_slides_using_claude_locally.html",
       "description": "Here you will find the instruction manual to create ProPresenter slides and presentations for songs and scriptures if the AI within our scriptures email does not work."
+    },
+    {
+      "keywords": "Bibles, ProPresenter, install, translations, NIV, AMP, KJV, MSG, NLT, AMPC, NKJV, free, scriptures, visuals",
+      "division": "Live Division",
+      "published": true,
+      "department": "Visual Department",
+      "title": "Installing Bibles On ProPresenter For Free",
+      "production": "Event Production",
+      "type": "Manual",
+      "file": "/uploads/installing_bibles_on_pp_for_free.html",
+      "description": "Here you will find the instruction manual to install the most common Bible translations that Pastor uses on a regular basis for free. Download the companion \"Bibles Installer (ZIP)\" resource for the installer files."
+    },
+    {
+      "keywords": "Bibles installer, ZIP, download, ProPresenter, translations, NIV, AMP, KJV, MSG, NLT, AMPC, NKJV",
+      "division": "Live Division",
+      "published": true,
+      "department": "Visual Department",
+      "title": "Bibles Installer (ZIP)",
+      "production": "Event Production",
+      "type": "Template",
+      "file": "/uploads/bibles_installer_0_b19y.zip",
+      "description": "The installer files for \"Installing Bibles On ProPresenter For Free\" — download, unzip and follow the manual. Contains the most common Bible translations Pastor uses."
     }
   ]
 }

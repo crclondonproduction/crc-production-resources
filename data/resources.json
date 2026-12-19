@@ -77,6 +77,17 @@
       "type": "Template",
       "file": "/uploads/bibles_installer_0_b19y.zip",
       "description": "The installer files for \"Installing Bibles On ProPresenter For Free\" — download, unzip and follow the manual. Contains the most common Bible translations Pastor uses."
+    },
+    {
+      "keywords": "ProPresenter, tutorials, tips, how to, Renewed Vision, YouTube, training",
+      "division": "Live Division",
+      "published": true,
+      "department": "Visual Department",
+      "title": "ProPresenter Tutorials & Tips (YouTube)",
+      "production": "Event Production",
+      "type": "Training Document",
+      "external_url": "https://youtube.com/@renewedvisionllc?si=kNXZ3BSkH_14eh1I",
+      "description": "For all things ProPresenter tutorials and how-tos, see the Renewed Vision YouTube channel, where you can find explanations on any topic about ProPresenter and its features."
     }
   ]
 }

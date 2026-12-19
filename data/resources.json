@@ -88,6 +88,17 @@
       "type": "Training Document",
       "external_url": "https://www.renewedvision.com/propresenter/tutorials",
       "description": "For all things ProPresenter tutorials and how-tos, see the Renewed Vision tutorials website, where you can find explanations on any topic about ProPresenter and its features."
+    },
+    {
+      "keywords": "stream link, Resi, Parents and Babies, P&B, Smart TV, backup link, livestream",
+      "division": "Live Division",
+      "published": true,
+      "department": "Visual Department",
+      "title": "The Stream Link",
+      "production": "Event Production",
+      "type": "Technical Guide",
+      "file": "/uploads/crc_stream_link.html",
+      "description": "Here you will find the most secure and best stream link for use anywhere that you show your stream. For example, the Parents & Babies Smart TV. Please use this instead of the backup link."
     }
   ]
 }

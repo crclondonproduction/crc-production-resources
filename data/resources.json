@@ -88,17 +88,6 @@
       "type": "Training Document",
       "external_url": "https://www.renewedvision.com/propresenter/tutorials",
       "description": "For all things ProPresenter tutorials and how-tos, see the Renewed Vision tutorials website, where you can find explanations on any topic about ProPresenter and its features."
-    },
-    {
-      "keywords": "test",
-      "division": "Live Division",
-      "published": false,
-      "department": "Visual Department",
-      "title": "Cloudflare Publish Test",
-      "production": "Event Production",
-      "type": "Other",
-      "external_url": "https://example.com",
-      "description": "Temporary test entry to verify publishing on Cloudflare."
     }
   ]
 }

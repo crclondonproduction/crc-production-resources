@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>How to create slides using Claude locally | CRC Production | Visual Manuals</title>
+<style>
+:root{--ink:#172033;--muted:#64748b;--navy:#111827;--blue:#2855a6;--pale:#eef3fb;--line:#dbe2ec;--gold:#c5a45b;--white:#fff;--green:#18794e}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f8;color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,#111827,#263c62);color:white;padding:28px 20px 30px;border-bottom:5px solid var(--gold)}
+.wrap{max-width:820px;margin:auto}
+.brand{font-size:12px;letter-spacing:.2em;font-weight:800;color:#e7d5a6;text-transform:uppercase}
+.brand span{color:#fff}
+h1{font-size:clamp(25px,5vw,38px);line-height:1.13;margin:14px 0 10px;max-width:700px}
+.sub{color:#dbe5f5;margin:0;font-size:15px}
+main{max-width:820px;margin:22px auto;padding:0 14px 40px}
+.notice{background:#fff8e8;border:1px solid #ead8a8;border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px;margin-bottom:18px}
+.progressbox{background:white;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:18px}
+.progressrow{display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:14px;margin-bottom:8px}
+.track{height:9px;background:#e7ebf1;border-radius:20px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--green);transition:width .2s}
+.step{background:white;border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden;box-shadow:0 2px 8px #17203308}
+.stephead{display:flex;gap:12px;align-items:flex-start;padding:17px 17px 10px}
+.num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--navy);color:white;display:grid;place-items:center;font-weight:800}
+h2{font-size:19px;line-height:1.25;margin:3px 0 0}
+.stepbody{padding:0 17px 17px 63px}
+p{margin:8px 0}
+ul{padding-left:20px;margin:8px 0}
+li{margin:6px 0}
+.tick{display:flex;gap:10px;align-items:flex-start;background:#f7f9fc;border:1px solid #e8edf4;border-radius:9px;padding:10px 11px;margin:9px 0;cursor:pointer}
+.tick input{width:20px;height:20px;flex:0 0 20px;margin:1px 0 0;accent-color:var(--green)}
+.tick span{font-size:15px}
+.tick:has(input:checked){background:#eff8f2;border-color:#b8ddc5}
+.tick:has(input:checked) span{text-decoration:line-through;color:#557264}
+.callout{background:var(--pale);border-left:3px solid var(--blue);padding:11px 13px;border-radius:7px;margin:10px 0}
+.warning{background:#fff5f3;border-left-color:#b64738}
+.small{font-size:13px;color:var(--muted)}
+.photo{display:block;width:100%;max-width:470px;height:auto;border-radius:10px;border:1px solid var(--line);margin:12px auto 4px}
+.profile{border-collapse:collapse;width:100%;margin:10px 0;font-size:14px}
+.profile th,.profile td{border:1px solid var(--line);padding:9px;text-align:left}
+.profile th{background:#f0f3f8}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+button{border:0;border-radius:9px;padding:11px 15px;font-weight:700;font-size:14px;cursor:pointer}
+.primary{background:var(--navy);color:white}.secondary{background:#e5eaf1;color:var(--ink)}
+footer{background:var(--navy);color:white;border-radius:14px;padding:20px;margin-top:22px}
+footer h2{margin:0 0 8px;color:#fff}
+.phone{font-size:22px;font-weight:800;letter-spacing:.03em;color:#f1d99c}
+@media(min-width:700px){main{padding-left:20px;padding-right:20px}.stepbody{padding-right:24px}}
+@media print{body{background:white}.actions{display:none}.step,.progressbox,.notice{box-shadow:none;break-inside:avoid}header{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{margin:10px auto}}
+
+:root{color-scheme:light}
+header{padding-top:calc(28px + env(safe-area-inset-top,0px))}
+main{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.part{margin:28px 2px 4px;padding-bottom:8px;border-bottom:3px solid var(--gold)}
+.part h3{margin:0;font-size:22px;line-height:1.2;color:var(--navy)}
+.part p{margin:4px 0 0;color:var(--muted);font-size:15px}
+@media print{.part{break-after:avoid}.step{break-inside:auto}.stephead{break-after:avoid}.tick,.callout{break-inside:avoid}footer{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">CRC <span>PRODUCTION</span> | VISUAL MANUALS</div>
+  <h1>How to create slides using Claude locally</h1>
+  <p class="sub">Training manual · Set up Claude once, then use it to create scripture and song slides for ProPresenter.</p>
+</div></header>
+<main>
+  <div class="notice"><strong>Before you begin:</strong> Do Part 1 once on each machine. Part 2 is what you do each time you need new slides. Tick each item as you complete it, and always check the finished slides.</div>
+  <section class="progressbox" aria-label="Progress">
+    <div class="progressrow"><span>Progress</span><span id="count">0 of 4 complete</span></div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+  </section>
+<div class="part"><h3>Part 1: One-time setup</h3><p>Do this once on each machine.</p></div><section class="step"><div class="stephead"><div class="num">1</div><div><h2>Install Claude and import the skill</h2></div></div><div class="stepbody"><label class="tick"><input type="checkbox"><span>Download and install the <strong>Claude</strong> app, then create an account with a personal email.</span></label><label class="tick"><input type="checkbox"><span>Ask <strong>Tristan</strong> for the skill file. He will send a download link. Download it.</span></label><label class="tick"><input type="checkbox"><span>Drop the file into a new Claude chat and type: <strong>Learn this skill</strong>.</span></label><label class="tick"><input type="checkbox"><span>Ask: <strong>How do I use this skill?</strong> Claude will tell you the command to use. Make a note of it.</span></label><div class="callout"><strong>If it doesn’t work:</strong> check <strong>Code execution and file creation</strong> is on in <strong>Settings → Capabilities</strong> (it may be called <strong>Create and edit files</strong>), and that the skill is switched on in <strong>Customize → Skills</strong>. You can also upload the file there: click <strong>+</strong>, then <strong>Create skill</strong>, then <strong>Upload a skill</strong>.</div><div class="callout warning"><strong>Only use skill files that Tristan sends you.</strong> Skills are not reviewed by Anthropic, so never import one from anywhere else.</div></div></section><section class="step"><div class="stephead"><div class="num">2</div><div><h2>Give Claude your ProPresenter templates</h2></div></div><div class="stepbody"><p>Claude can’t copy a theme from a screenshot. It needs real templates exported from ProPresenter.</p><label class="tick"><input type="checkbox"><span><strong>Scripture template:</strong> in ProPresenter, use the template to make a presentation with <strong>Sermon Title</strong>, <strong>Jesus splash</strong>, <strong>Scripture</strong>, <strong>Jesus splash</strong>. Right-click it and <strong>export as a bundle</strong>.</span></label><label class="tick"><input type="checkbox"><span><strong>Song template:</strong> take one complete song with all its parts (verse 1, verse 2, bridge and so on) in the <strong>CRC arrangement</strong>. Export it as a bundle.</span></label><label class="tick"><input type="checkbox"><span>Give both bundles to Claude and say: <strong>Here are my scripture and song templates. Please use them for this skill.</strong></span></label><div class="callout"><strong>Changing the theme?</strong> Update the scripture template in ProPresenter, export a new bundle and give it to Claude again. The song template never changes, so you only upload it once.</div></div></section><div class="part"><h3>Part 2: Create the slides</h3><p>Do this each time you need new slides.</p></div><section class="step"><div class="stephead"><div class="num">3</div><div><h2>Send Claude your scriptures or songs</h2></div></div><div class="stepbody"><label class="tick"><input type="checkbox"><span>Open a new chat, type the <strong>skill command</strong> and let Claude think.</span></label><label class="tick"><input type="checkbox"><span><strong>Scriptures:</strong> paste the text, leave a space or two, then type <strong>Please turn this into scriptures.</strong> You can also attach a text file (best), a PDF, a Word document or a screenshot.</span></label><label class="tick"><input type="checkbox"><span><strong>Songs:</strong> drop in the PDF and say: <strong>There are 5 songs in here. Please create 5 separate ProPresenter files, one for each song.</strong> Change the number to match.</span></label><div class="callout warning"><strong>Claude cannot look up scriptures online.</strong> It can only use the text you give it. Make sure the notes include the full scripture text, not just the title. If a way around this is found, it will go in a new manual.</div><div class="callout"><strong>Command not recognised?</strong> Ask Claude <strong>How do I use this skill?</strong></div></div></section><section class="step"><div class="stephead"><div class="num">4</div><div><h2>Download and check</h2></div></div><div class="stepbody"><label class="tick"><input type="checkbox"><span>Press <strong>Enter</strong> and wait. Claude sends back your scriptures or songs.</span></label><label class="tick"><input type="checkbox"><span>Download the files and drag them into <strong>ProPresenter</strong>.</span></label><label class="tick"><input type="checkbox"><span>Check every scripture and song is correct before using it.</span></label><div class="callout"><strong>If something is wrong,</strong> tell Claude exactly what to fix in the same chat and ask it to create the file again.</div></div></section>
+  <div class="actions">
+    <button class="primary" onclick="window.print()">Print manual</button>
+    <button class="secondary" id="reset">Reset all ticks</button>
+  </div>
+  <footer>
+    <h2>Need help?</h2>
+    <p>If you have any questions or concerns, please contact:</p>
+    <p><strong>Tristan Fritz</strong><br>Technical Manager · CRC Production</p>
+    <div class="phone">07944 239311</div>
+  </footer>
+</main>
+<script>
+const KEY='crc-slides-ai-v1',TOTAL=4;
+const checks=[...document.querySelectorAll('input[type="checkbox"]')];
+const sections=[...document.querySelectorAll('section.step')];
+let saved=[];try{saved=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+checks.forEach((c,i)=>{c.checked=!!saved[i]});
+function update(){const done=sections.filter(s=>[...s.querySelectorAll('input[type="checkbox"]')].every(c=>c.checked)).length;
+document.getElementById('count').textContent=done+' of '+TOTAL+' complete';document.getElementById('fill').style.width=(done/TOTAL*100)+'%';
+try{localStorage.setItem(KEY,JSON.stringify(checks.map(c=>c.checked)))}catch(e){}}
+checks.forEach(c=>c.addEventListener('change',update));
+const r=document.getElementById('reset');let armed=false;
+r.onclick=()=>{if(!armed){armed=true;r.textContent='Tap again to clear all ticks';setTimeout(()=>{armed=false;r.textContent='Reset all ticks'},4000);return}
+armed=false;r.textContent='Reset all ticks';checks.forEach(c=>c.checked=false);update();window.scrollTo({top:0,behavior:'smooth'})};
+update();
+</script>
+</body></html>

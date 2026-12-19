@@ -22,6 +22,39 @@
       "type": "Manual",
       "file": "/uploads/crc_production_-_complete_department_guide.pdf",
       "description": "The complete breakdown of the CRC Production Department — divisions, productions, departments and who does what."
+    },
+    {
+      "keywords": "ELAM, gallery, restoration, control room, broadcast visuals, checklist, restore, fix, nothing working",
+      "division": "Live Division",
+      "published": true,
+      "department": "Broadcast Visuals Department",
+      "title": "Gallery Restoration Checklist (ELAM)",
+      "production": "Broadcast Production",
+      "type": "Checklist",
+      "file": "/uploads/crc_production_gallery_restoration_checklist.html",
+      "description": "If nothing works or is showing: the checklist to make the service work if ELAM changed everything for their use, and how to restore everything back to what we need. Follow the steps to fix the control room."
+    },
+    {
+      "keywords": "return streams, venue feeds, green room, confidence monitors, broadcast visuals, checklist, manual, setup",
+      "division": "Live Division",
+      "published": true,
+      "department": "Broadcast Visuals Department",
+      "title": "How To Set Up Return Streams / Venue Feeds",
+      "production": "Broadcast Production",
+      "type": "Checklist",
+      "file": "/uploads/setting_up_venue_feeds_return_streams.html",
+      "description": "Here you will find the checklist and manual to setting up venue feeds for green room and confidence monitors."
+    },
+    {
+      "keywords": "Claude, slides, ProPresenter, songs, scriptures, email AI, locally, presentations, visuals",
+      "division": "Live Division",
+      "published": true,
+      "department": "Visual Department",
+      "title": "How to Locally Create Slides Using Claude In House If the Email AI Fails",
+      "production": "Event Production",
+      "type": "Manual",
+      "file": "/uploads/create_slides_using_claude_locally.html",
+      "description": "Here you will find the instruction manual to create ProPresenter slides and presentations for songs and scriptures if the AI within our scriptures email does not work."
     }
   ]
 }

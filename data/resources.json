@@ -1,16 +1,27 @@
 {
   "resources": [
     {
-      "department": "All Departments",
-      "description": "A short guide to finding manuals, checklists and reference charts across the Production Department.",
+      "keywords": "welcome, getting started, guide, help, resource centre",
       "division": "Resources for Everyone",
+      "published": true,
+      "department": "All Departments",
+      "title": "How to Use This Resource Centre",
+      "production": "Production Department",
+      "type": "Training Document",
       "external_url": "",
       "file": "/uploads/how-to-use-this-resource-centre.html",
-      "keywords": "welcome, getting started, guide, help, resource centre",
-      "production": "Production Department",
+      "description": "A short guide to finding manuals, checklists and reference charts across the Production Department."
+    },
+    {
+      "keywords": "department guide, structure, breakdown, divisions, teams, roles, production department",
+      "division": "Resources for Everyone",
       "published": true,
-      "title": "How to Use This Resource Centre",
-      "type": "Training Document"
+      "department": "All Departments",
+      "title": "CRC Production — Complete Department Guide",
+      "production": "Production Department",
+      "type": "Manual",
+      "file": "/uploads/crc_production_-_complete_department_guide.pdf",
+      "description": "The complete breakdown of the CRC Production Department — divisions, productions, departments and who does what."
     }
   ]
 }

@@ -42,12 +42,12 @@ function errorPage(reason, origin) {
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
   const origin = url.origin;
-  if (!env.GITHUB_OAUTH_CLIENT_ID || !env.GITHUB_OAUTH_CLIENT_SECRET) {
+  if (!(env.GITHUB_OAUTH_CLIENT_ID || "").trim() || !(env.GITHUB_OAUTH_CLIENT_SECRET || "").trim()) {
     return errorPage("Admin login is not configured yet.", origin);
   }
   if (url.searchParams.get("error")) return errorPage("GitHub sign-in was cancelled or denied.", origin);
   const code = url.searchParams.get("code");
-  if (!code || !(await verifyState(url.searchParams.get("state"), env.GITHUB_OAUTH_CLIENT_SECRET))) {
+  if (!code || !(await verifyState(url.searchParams.get("state"), (env.GITHUB_OAUTH_CLIENT_SECRET || "").trim()))) {
     return errorPage("Invalid or expired sign-in request. Please try again.", origin);
   }
   let data;
@@ -56,8 +56,8 @@ export async function onRequestGet({ request, env }) {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
-        client_id: env.GITHUB_OAUTH_CLIENT_ID,
-        client_secret: env.GITHUB_OAUTH_CLIENT_SECRET,
+        client_id: (env.GITHUB_OAUTH_CLIENT_ID || "").trim(),
+        client_secret: (env.GITHUB_OAUTH_CLIENT_SECRET || "").trim(),
         code,
         redirect_uri: origin + "/callback",
       }),

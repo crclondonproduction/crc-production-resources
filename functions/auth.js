@@ -13,15 +13,15 @@ async function signState(secret) {
   return payload + "." + b64url(new Uint8Array(sig));
 }
 export async function onRequestGet({ request, env }) {
-  if (!env.GITHUB_OAUTH_CLIENT_ID || !env.GITHUB_OAUTH_CLIENT_SECRET) {
+  if (!(env.GITHUB_OAUTH_CLIENT_ID || "").trim() || !(env.GITHUB_OAUTH_CLIENT_SECRET || "").trim()) {
     return new Response("Admin login is not configured yet (missing OAuth environment variables).", { status: 500 });
   }
   const origin = new URL(request.url).origin;
   const params = new URLSearchParams({
-    client_id: env.GITHUB_OAUTH_CLIENT_ID,
+    client_id: (env.GITHUB_OAUTH_CLIENT_ID || "").trim(),
     redirect_uri: origin + "/callback",
     scope: "repo,user",
-    state: await signState(env.GITHUB_OAUTH_CLIENT_SECRET),
+    state: await signState((env.GITHUB_OAUTH_CLIENT_SECRET || "").trim()),
   });
   return Response.redirect("https://github.com/login/oauth/authorize?" + params.toString(), 302);
 }

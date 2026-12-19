@@ -21,7 +21,8 @@
   var host = window.location.hostname;
   var config = {};
   if (host.endsWith(".pages.dev")) {
-    config = { backend: { base_url: window.location.origin, auth_endpoint: "auth" } };
+    config = { site_url: window.location.origin, display_url: window.location.origin,
+      backend: { base_url: window.location.origin, auth_endpoint: "auth" } };
   }
   window.CMS.init({ config: config });
 </script>

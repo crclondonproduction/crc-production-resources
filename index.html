@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRC PRODUCTION — MANUALS &amp; RESOURCES</title>
+<meta name="description" content="The central resource centre for CRC Production technicians and volunteers: manuals, technical guides, checklists and reference charts for Live and Content production.">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#" id="brand-home" aria-label="CRC Production Manuals and Resources — home">
+    <img src="assets/logo.svg" alt="" width="42" height="42">
+    <span class="brand-text">
+      <strong>CRC PRODUCTION</strong>
+      <small>MANUALS &amp; RESOURCES</small>
+    </span>
+  </a>
+  <nav class="header-nav" aria-label="Divisions">
+    <a href="#live-division">Live Division</a>
+    <a href="#content-division">Content Division</a>
+    <a href="#library">All Resources</a>
+    <a class="admin-link" href="admin/">Admin</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">Christian Revival Church · Production Department</p>
+    <h1>Manuals &amp; Resources</h1>
+    <p class="hero-sub">One place for every CRC Production manual, technical guide, checklist and reference chart — for technicians and volunteers across Live and Content production.</p>
+    <form class="search-box" id="search-form" role="search">
+      <label class="visually-hidden" for="search-input">Search the resource library</label>
+      <input id="search-input" type="search" placeholder="Search manuals, guides, checklists… try “ELAM Gallery”, “Patch Panel”, “ATEM”" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+    <p class="hero-stats" id="hero-stats" aria-live="polite"></p>
+  </section>
+
+  <section class="division division-live" id="live-division" aria-labelledby="live-heading">
+    <div class="division-head">
+      <span class="division-tag tag-live">Live Division</span>
+      <h2 id="live-heading">Live Production</h2>
+      <p>Everything that happens in the room and on the broadcast — services, events and livestreams.</p>
+    </div>
+    <div class="production-grid" id="live-productions"></div>
+  </section>
+
+  <section class="division division-content" id="content-division" aria-labelledby="content-heading">
+    <div class="division-head">
+      <span class="division-tag tag-content">Content Division</span>
+      <h2 id="content-heading">Content Production</h2>
+      <p>Everything we create and publish — social, web, photography, videography, design and film.</p>
+    </div>
+    <div class="production-grid" id="content-productions"></div>
+  </section>
+
+  <section class="library" id="library" aria-labelledby="library-heading">
+    <div class="library-head">
+      <h2 id="library-heading">Resource Library</h2>
+      <p id="library-summary" aria-live="polite"></p>
+    </div>
+
+    <div class="filters" aria-label="Filter resources">
+      <label>Division
+        <select id="filter-division"><option value="">All divisions</option></select>
+      </label>
+      <label>Production
+        <select id="filter-production"><option value="">All productions</option></select>
+      </label>
+      <label>Department
+        <select id="filter-department"><option value="">All departments</option></select>
+      </label>
+      <label>Type
+        <select id="filter-type"><option value="">All types</option></select>
+      </label>
+      <button type="button" id="filter-clear" class="clear-btn">Clear filters</button>
+    </div>
+
+    <div class="resource-grid" id="resource-grid"></div>
+    <div class="empty-state" id="empty-state" hidden>
+      <h3 id="empty-title">No resources found</h3>
+      <p id="empty-text">Try a different search, or clear the filters to browse the whole library.</p>
+    </div>
+    <p class="load-error" id="load-error" hidden>Sorry — the resource library could not be loaded. Please refresh the page, and if it keeps happening, let the Production team know.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p><strong>CRC PRODUCTION — MANUALS &amp; RESOURCES</strong></p>
+  <p>For CRC Production technicians and volunteers. Found a manual that is out of date, or one that is missing? Tell your department head so it can be updated here.</p>
+  <p><a href="admin/">Administrator sign-in</a></p>
+</footer>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+  <div class="viewer-bar">
+    <div class="viewer-heading">
+      <strong id="viewer-title"></strong>
+      <small id="viewer-meta"></small>
+    </div>
+    <div class="viewer-actions">
+      <a id="viewer-download" href="#" download>Download</a>
+      <button type="button" id="viewer-close">Close ✕</button>
+    </div>
+  </div>
+  <iframe id="viewer-frame" title="Resource document" sandbox="allow-scripts allow-popups allow-modals"></iframe>
+  <p class="viewer-status" id="viewer-status" aria-live="polite"></p>
+</div>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

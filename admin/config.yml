@@ -1,0 +1,128 @@
+# CRC Production — Manuals & Resources
+# Decap CMS configuration.
+#
+# Authentication: GitHub backend via Netlify's OAuth provider.
+# This is NOT Netlify Git Gateway (deprecated for new setups) and does
+# not use Netlify Identity. Only GitHub accounts with WRITE access to
+# the repository below can sign in to /admin/ and publish changes.
+# To add an administrator, invite them as a collaborator on the GitHub
+# repository (Settings -> Collaborators) with write access.
+#
+# One-time setup (see README.md): create a GitHub OAuth App with
+# callback URL https://api.netlify.com/auth/done and install it in
+# Netlify under Project configuration -> Security -> OAuth.
+# The OAuth client secret lives only in Netlify's settings — never
+# put it in this file or anywhere in the repository.
+
+backend:
+  name: github
+  repo: crclondonproduction/crc-production-resources
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+site_url: https://crcproduction-resources.netlify.app
+display_url: https://crcproduction-resources.netlify.app
+logo_url: https://crcproduction-resources.netlify.app/assets/logo.svg
+
+# Uploaded resource files are committed to uploads/ in the repository
+# and served from /uploads/ on the website.
+media_folder: uploads
+public_folder: /uploads
+
+collections:
+  - name: library
+    label: Resource Library
+    files:
+      - name: resources
+        label: All Resources
+        file: data/resources.json
+        description: >-
+          Every resource on the public website. Add a resource with the
+          + button, fill in its details, upload its file, then press
+          Publish. To unpublish, switch "Published" off. To delete,
+          remove the resource from the list. Changes appear on the
+          website automatically a minute or two after publishing.
+        fields:
+          - label: Resources
+            name: resources
+            widget: list
+            summary: "{{title}} — {{production}} / {{department}}"
+            label_singular: Resource
+            fields:
+              - label: Resource title
+                name: title
+                widget: string
+                hint: "The name volunteers will search for, e.g. ELAM Gallery Patch Panel Guide."
+              - label: Description
+                name: description
+                widget: text
+                hint: One or two sentences on what this resource covers and who it is for.
+              - label: Division
+                name: division
+                widget: select
+                options:
+                  - Live Division
+                  - Content Division
+              - label: Production
+                name: production
+                widget: select
+                hint: "Live Division: Event or Broadcast Production. Content Division: Creative or Film Production."
+                options:
+                  - Event Production
+                  - Broadcast Production
+                  - Creative Production
+                  - Film Production
+              - label: Department
+                name: department
+                widget: select
+                hint: Pick the department within the production you chose above.
+                options:
+                  - Audio Department
+                  - Visual Department
+                  - Lighting Department
+                  - Broadcast Audio
+                  - Broadcast Visuals
+                  - Broadcast Lighting
+                  - Social Media Department
+                  - Web Design Department
+                  - Photography Department
+                  - Videography Department
+                  - Design / Creative Department
+                  - Camera Department
+                  - Hair & Makeup Department
+                  - Props Department
+              - label: Resource type
+                name: type
+                widget: select
+                options:
+                  - Manual
+                  - Technical Guide
+                  - Checklist
+                  - Reference Chart
+                  - Training Document
+                  - Template
+                  - Other
+              - label: Keywords
+                name: keywords
+                widget: string
+                required: false
+                hint: "Extra search words, separated by commas, e.g. ATEM, switcher, gallery, ELAM."
+              - label: Upload file
+                name: file
+                widget: file
+                required: false
+                hint: >-
+                  HTML and PDF work best. Keep files under about 20 MB
+                  where possible — very large files make publishing slow.
+                  Leave empty only if you use an external link below.
+              - label: External link (instead of a file)
+                name: external_url
+                widget: string
+                required: false
+                hint: Optional. A full https:// link, used only when no file is uploaded.
+              - label: Published
+                name: published
+                widget: boolean
+                default: true
+                hint: Switch off to hide this resource from the public website without deleting it.

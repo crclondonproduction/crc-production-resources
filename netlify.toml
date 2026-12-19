@@ -1,0 +1,30 @@
+# CRC Production — Manuals & Resources
+# Static site: no build step. Netlify publishes the repository root.
+# Every publish from the /admin/ dashboard commits to GitHub, and
+# Netlify automatically redeploys the updated site.
+
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# The resource index must never be stale after a publish.
+[[headers]]
+  for = "/data/resources.json"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

@@ -42,9 +42,11 @@ other documents download.
 
 ## Administrator access (security)
 
-The dashboard uses Decap's **GitHub backend** with **Netlify's OAuth
-provider** — not the deprecated Netlify Git Gateway, and not Netlify
-Identity. Only GitHub accounts with **write access** to this repository
+The dashboard uses Decap's **GitHub backend** with this site's **own
+OAuth functions** (`netlify/functions/auth.js` + `callback.js`) — not
+the deprecated Netlify Git Gateway, and not Netlify Identity.
+(Netlify's built-in OAuth provider service was tried first; its token
+exchange failed for this site, so the site does the exchange itself.) Only GitHub accounts with **write access** to this repository
 can sign in and make changes. Public visitors cannot upload, edit or
 delete anything. No API keys or OAuth secrets are in this repository;
 the OAuth client secret lives only in Netlify's site settings.
@@ -56,14 +58,14 @@ the OAuth client secret lives only in Netlify's site settings.
    New OAuth App.
    - Application name: `CRC Production Resources CMS`
    - Homepage URL: `https://crcproduction-resources.netlify.app`
-   - Authorization callback URL: `https://api.netlify.com/auth/done`
+   - Authorization callback URL: `https://crcproduction-resources.netlify.app/.netlify/functions/callback`
    - Register, then **Generate a new client secret**. Copy the Client ID
      and Client Secret. The secret is shown once — do not share it in
      chat, email or this repository.
-2. **Netlify** — open the `crcproduction-resources` project →
-   Project configuration → Security → OAuth → Authentication providers →
-   Install provider → GitHub → paste the Client ID and Client Secret →
-   Install.
+2. **Netlify environment variables** — open the
+   `crcproduction-resources` project → Project configuration →
+   Environment variables → add `GITHUB_OAUTH_CLIENT_ID` (the Client ID)
+   and `GITHUB_OAUTH_CLIENT_SECRET` (the Client Secret), then redeploy.
 3. **Netlify build settings** — branch `main`, base directory blank,
    build command blank, publish directory `.` (also set in
    `netlify.toml`).

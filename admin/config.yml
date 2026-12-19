@@ -1,25 +1,27 @@
 # CRC Production — Manuals & Resources
 # Decap CMS configuration.
 #
-# Authentication: GitHub backend via Netlify's OAuth provider.
-# This is NOT Netlify Git Gateway (deprecated for new setups) and does
-# not use Netlify Identity. Only GitHub accounts with WRITE access to
-# the repository below can sign in to /admin/ and publish changes.
+# Authentication: GitHub backend via this site's own OAuth functions
+# (netlify/functions/auth.js + callback.js). This is NOT Netlify Git
+# Gateway (deprecated for new setups) and does not use Netlify
+# Identity. Netlify's built-in OAuth provider service was tried first
+# and failed to exchange tokens for this site, so the site does the
+# exchange itself. Only GitHub accounts with WRITE access to the
+# repository below can sign in to /admin/ and publish changes.
 # To add an administrator, invite them as a collaborator on the GitHub
 # repository (Settings -> Collaborators) with write access.
 #
-# One-time setup (see README.md): create a GitHub OAuth App with
-# callback URL https://api.netlify.com/auth/done and install it in
-# Netlify under Project configuration -> Security -> OAuth.
-# The OAuth client secret lives only in Netlify's settings — never
-# put it in this file or anywhere in the repository.
+# The OAuth client secret lives only in the Netlify environment
+# variable GITHUB_OAUTH_CLIENT_SECRET — never put it in this file or
+# anywhere in the repository. GitHub OAuth App callback URL:
+# https://crcproduction-resources.netlify.app/.netlify/functions/callback
 
 backend:
   name: github
   repo: crclondonproduction/crc-production-resources
   branch: main
-  base_url: https://api.netlify.com
-  auth_endpoint: auth
+  base_url: https://crcproduction-resources.netlify.app
+  auth_endpoint: .netlify/functions/auth
 
 site_url: https://crcproduction-resources.netlify.app
 display_url: https://crcproduction-resources.netlify.app

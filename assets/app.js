@@ -275,6 +275,50 @@ function openDepartment(divisionName, productionName, departmentName) {
   wireOpenButtons($("drill-body"));
 }
 
+
+function fillSelect(select, values, keepValue) {
+  const current = keepValue ? select.value : "";
+  const first = select.querySelector("option");
+  select.innerHTML = "";
+  select.appendChild(first);
+  for (const value of values) {
+    const opt = document.createElement("option");
+    opt.value = value;
+    opt.textContent = value;
+    select.appendChild(opt);
+  }
+  if (values.includes(current)) select.value = current;
+}
+
+function productionsFor(division) {
+  return TAXONOMY
+    .filter((d) => !division || d.division === division)
+    .flatMap((d) => d.productions.map((p) => p.name));
+}
+
+function departmentsFor(division, production) {
+  const names = [];
+  for (const div of TAXONOMY) {
+    if (division && div.division !== division) continue;
+    for (const prod of div.productions) {
+      if (production && prod.name !== production) continue;
+      for (const dept of prod.departments) {
+        if (!names.includes(dept)) names.push(dept);
+      }
+    }
+  }
+  return names;
+}
+
+function syncFilterControls() {
+  $("filter-division").value = state.division;
+  fillSelect($("filter-production"), productionsFor(state.division), false);
+  $("filter-production").value = state.production;
+  fillSelect($("filter-department"), departmentsFor(state.division, state.production), false);
+  $("filter-department").value = state.department;
+  $("filter-type").value = state.type;
+}
+
 function wireOpenButtons(container) {
   container.querySelectorAll("[data-open]").forEach((btn) => {
     btn.addEventListener("click", () => openHtmlResource(state.resources[Number(btn.dataset.open)]));
@@ -295,6 +339,36 @@ function renderEveryone() {
     });
   grid.innerHTML = results.map((r) => resourceCard(r, state.resources.indexOf(r))).join("");
   wireOpenButtons(grid);
+}
+
+
+function resourceCard(resource, index) {
+  const url = safeUrl(resource);
+  const ext = fileExtension(url);
+  const divisionClass = resource.division === "Content Division" ? "content" : resource.division === "Resources for Everyone" ? "everyone" : "live";
+  let action;
+  if (!url) {
+    action = `<span class="resource-path">File coming soon</span>`;
+  } else if (ext === "html" || ext === "htm") {
+    action = `<button type="button" class="open-btn" data-open="${index}">Open resource</button>`;
+  } else if (ext === "pdf") {
+    action = `<a class="open-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener">Open PDF</a>`;
+  } else if (resource.external_url && !resource.file) {
+    action = `<a class="open-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener">Open resource</a>`;
+  } else {
+    action = `<a class="open-btn" href="${escapeHtml(url)}" download>Download ${ext ? ext.toUpperCase() : "file"}</a>`;
+  }
+  return `
+    <article class="resource-card ${divisionClass}">
+      <div class="resource-meta">
+        <span class="chip type">${escapeHtml(resource.type || "Resource")}</span>
+        <span class="chip">${escapeHtml(resource.department || "")}</span>
+      </div>
+      <h3>${escapeHtml(resource.title || "Untitled resource")}</h3>
+      <p>${escapeHtml(resource.description || "")}</p>
+      <span class="resource-path">${escapeHtml(resource.division || "")} · ${escapeHtml(resource.production || "")}</span>
+      ${action}
+    </article>`;
 }
 
 function renderLibrary() {

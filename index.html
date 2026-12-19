@@ -23,8 +23,7 @@
   </a>
   <nav class="header-nav" aria-label="Divisions">
     <a href="#everyone">Everyone</a>
-    <a href="#live-division">Live Division</a>
-    <a href="#content-division">Content Division</a>
+    <a href="#divisions">Divisions</a>
     <a href="#library">All Resources</a>
     <a class="admin-link" href="admin/">Admin</a>
   </nav>
@@ -43,18 +42,16 @@
     <p class="hero-stats" id="hero-stats" aria-live="polite"></p>
   </section>
 
-  <section class="division focus-view" id="focus-view" hidden aria-labelledby="focus-heading">
-    <div class="dept-panel-head">
-      <div>
-        <p class="eyebrow" id="focus-breadcrumb"></p>
-        <h2 id="focus-heading"></h2>
-        <p id="focus-count"></p>
-      </div>
-      <button type="button" class="dept-panel-close" id="focus-clear">Clear selection</button>
+  <section class="division drill-view" id="drill-view" hidden aria-labelledby="drill-heading">
+    <nav class="breadcrumb" id="drill-breadcrumb" aria-label="Breadcrumb"></nav>
+    <div class="division-head">
+      <h2 id="drill-heading"></h2>
+      <p id="drill-description"></p>
     </div>
-    <div id="focus-body"></div>
+    <div id="drill-body"></div>
   </section>
 
+  <div id="home-view">
   <section class="division division-everyone" id="everyone" aria-labelledby="everyone-heading">
     <div class="division-head">
       <h2 id="everyone-heading">Resources for Everyone</h2>
@@ -63,23 +60,14 @@
     <div class="resource-grid everyone-grid" id="everyone-resources"></div>
   </section>
 
-  <section class="division division-live" id="live-division" aria-labelledby="live-heading">
+  <section class="division" id="divisions" aria-labelledby="divisions-heading">
     <div class="division-head">
-      <h2 id="live-heading">Live Division</h2>
-      <p>Everything that happens in the room and on the broadcast — services, events and livestreams.</p>
+      <h2 id="divisions-heading">Choose Your Division</h2>
+      <p>Select a division, then your production, then your department.</p>
     </div>
-    <div class="production-grid" id="live-productions"></div>
-    <div class="dept-panel" id="live-panel" hidden></div>
+    <div class="production-grid" id="division-cards"></div>
   </section>
-
-  <section class="division division-content" id="content-division" aria-labelledby="content-heading">
-    <div class="division-head">
-      <h2 id="content-heading">Content Division</h2>
-      <p>Everything we create and publish — social, web, photography, videography, design and film.</p>
-    </div>
-    <div class="production-grid" id="content-productions"></div>
-    <div class="dept-panel" id="content-panel" hidden></div>
-  </section>
+  </div>
 
   <section class="library" id="library" aria-labelledby="library-heading">
     <div class="library-head">

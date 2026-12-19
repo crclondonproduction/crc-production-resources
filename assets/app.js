@@ -20,6 +20,7 @@ const TAXONOMY = [
   {
     division: "Live Division",
     slug: "live",
+    description: "Everything that happens in the room and on the broadcast — services, events and livestreams.",
     productions: [
       {
         name: "Event Production",
@@ -36,6 +37,7 @@ const TAXONOMY = [
   {
     division: "Content Division",
     slug: "content",
+    description: "Everything we create and publish — photography, videography, editing, social media, graphic design and film.",
     productions: [
       {
         name: "Creative Production",
@@ -157,138 +159,126 @@ function countFor(division, production, department) {
   ).length;
 }
 
-function renderDivisions() {
-  for (const div of TAXONOMY) {
-    if (div.slug === "everyone") continue;
-    const container = $(div.slug + "-productions");
-    container.innerHTML = div.productions.map((prod) => `
-      <article class="production-card">
-        <h3>${escapeHtml(prod.name)}</h3>
-        <p class="prod-desc">${escapeHtml(prod.description)}</p>
-        <label class="dept-picker">
-          <span>Choose a department</span>
-          <select class="dept-select" data-slug="${escapeHtml(div.slug)}" data-division="${escapeHtml(div.division)}" data-production="${escapeHtml(prod.name)}" aria-label="Choose a department in ${escapeHtml(prod.name)}">
-            <option value="">Select department…</option>
-            ${prod.departments.map((dept) => {
-              const count = countFor(div.division, prod.name, dept);
-              const label = count === 0 ? "coming soon" : count === 1 ? "1 resource" : count + " resources";
-              return `<option value="${escapeHtml(dept)}">${escapeHtml(dept)} — ${label}</option>`;
-            }).join("")}
-          </select>
-        </label>
-      </article>`).join("");
-  }
-  document.querySelectorAll(".dept-select").forEach((select) => {
-    select.addEventListener("change", () => {
-      if (!select.value) return;
-      showDepartmentPanel(select.dataset.slug, select.dataset.division,
-        select.dataset.production, select.value);
-    });
+/* Layered navigation: Division -> Production -> Department -> resources.
+   Each layer shows only its choices, with descriptions and a Select
+   button; breadcrumbs step back up. */
+function countWhere(division, production, department) {
+  return state.resources.filter((r) =>
+    (!division || r.division === division) &&
+    (!production || r.production === production) &&
+    (!department || r.department === department)).length;
+}
+function countLabel(n) {
+  return n === 0 ? "Coming soon" : n === 1 ? "1 resource" : n + " resources";
+}
+function choiceCard(accentClass, title, description, count, dataAttrs) {
+  return `
+    <article class="production-card ${accentClass}">
+      <h3>${escapeHtml(title)}</h3>
+      <p class="prod-desc">${escapeHtml(description)}</p>
+      <div class="choice-foot">
+        <span class="dept-count${count === 0 ? " zero" : ""}">${countLabel(count)}</span>
+        <button type="button" class="open-btn choice-select" ${dataAttrs}>Select</button>
+      </div>
+    </article>`;
+}
+function showHome() {
+  $("drill-view").hidden = true;
+  document.querySelectorAll(".hero, #home-view, #library").forEach((el) => { el.hidden = false; });
+}
+function showDrill(breadcrumbHtml, heading, description, bodyHtml) {
+  $("drill-breadcrumb").innerHTML = breadcrumbHtml;
+  $("drill-heading").textContent = heading;
+  $("drill-description").textContent = description;
+  $("drill-body").innerHTML = bodyHtml;
+  document.querySelectorAll(".hero, #home-view, #library").forEach((el) => { el.hidden = true; });
+  $("drill-view").hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function crumb(label, action) {
+  return `<button type="button" class="crumb" data-crumb="${action}">${escapeHtml(label)}</button>`;
+}
+function wireCrumbs(handlers) {
+  document.querySelectorAll("[data-crumb]").forEach((btn) => {
+    btn.addEventListener("click", () => handlers[btn.dataset.crumb] && handlers[btn.dataset.crumb]());
   });
 }
 
-function fillSelect(select, values, keepValue) {
-  const current = keepValue ? select.value : "";
-  const first = select.querySelector("option");
-  select.innerHTML = "";
-  select.appendChild(first);
-  for (const value of values) {
-    const opt = document.createElement("option");
-    opt.value = value;
-    opt.textContent = value;
-    select.appendChild(opt);
-  }
-  if (values.includes(current)) select.value = current;
+function renderDivisions() {
+  const container = $("division-cards");
+  if (!container) return;
+  container.innerHTML = TAXONOMY.filter((d) => d.slug !== "everyone").map((div) =>
+    choiceCard(div.slug === "live" ? "accent-live" : "accent-content",
+      div.division, div.description || "", countWhere(div.division),
+      `data-division="${escapeHtml(div.division)}"`)
+  ).join("");
+  container.querySelectorAll(".choice-select").forEach((btn) => {
+    btn.addEventListener("click", () => openDivision(btn.dataset.division));
+  });
 }
 
-function productionsFor(division) {
-  return TAXONOMY
-    .filter((d) => !division || d.division === division)
-    .flatMap((d) => d.productions.map((p) => p.name));
+function openDivision(divisionName) {
+  const div = TAXONOMY.find((d) => d.division === divisionName);
+  if (!div) return;
+  const body = `<div class="production-grid">${div.productions.map((prod) =>
+    choiceCard(div.slug === "live" ? "accent-live" : "accent-content",
+      prod.name, prod.description, countWhere(div.division, prod.name),
+      `data-production="${escapeHtml(prod.name)}"`)
+  ).join("")}</div>`;
+  showDrill(
+    crumb("Home", "home") + '<span class="crumb-sep">›</span><span class="crumb-current">' + escapeHtml(div.division) + "</span>",
+    div.division, div.description || "", body);
+  wireCrumbs({ home: showHome });
+  document.querySelectorAll("#drill-body .choice-select").forEach((btn) => {
+    btn.addEventListener("click", () => openProduction(div.division, btn.dataset.production));
+  });
 }
 
-function departmentsFor(division, production) {
-  const names = [];
-  for (const div of TAXONOMY) {
-    if (division && div.division !== division) continue;
-    for (const prod of div.productions) {
-      if (production && prod.name !== production) continue;
-      for (const dept of prod.departments) {
-        if (!names.includes(dept)) names.push(dept);
-      }
-    }
-  }
-  return names;
+function openProduction(divisionName, productionName) {
+  const div = TAXONOMY.find((d) => d.division === divisionName);
+  const prod = div && div.productions.find((p) => p.name === productionName);
+  if (!prod) return;
+  const body = `<div class="production-grid">${prod.departments.map((dept) =>
+    choiceCard(div.slug === "live" ? "accent-live" : "accent-content",
+      dept, "Manuals, checklists and guides for the " + dept + ".",
+      countWhere(div.division, prod.name, dept),
+      `data-department="${escapeHtml(dept)}"`)
+  ).join("")}</div>`;
+  showDrill(
+    crumb("Home", "home") + '<span class="crumb-sep">›</span>' + crumb(div.division, "division") +
+      '<span class="crumb-sep">›</span><span class="crumb-current">' + escapeHtml(prod.name) + "</span>",
+    prod.name, prod.description, body);
+  wireCrumbs({ home: showHome, division: () => openDivision(div.division) });
+  document.querySelectorAll("#drill-body .choice-select").forEach((btn) => {
+    btn.addEventListener("click", () => openDepartment(div.division, prod.name, btn.dataset.department));
+  });
 }
 
-function syncFilterControls() {
-  $("filter-division").value = state.division;
-  fillSelect($("filter-production"), productionsFor(state.division), false);
-  $("filter-production").value = state.production;
-  fillSelect($("filter-department"), departmentsFor(state.division, state.production), false);
-  $("filter-department").value = state.department;
-  $("filter-type").value = state.type;
-}
-
-function resourceCard(resource, index) {
-  const url = safeUrl(resource);
-  const ext = fileExtension(url);
-  const divisionClass = resource.division === "Content Division" ? "content" : resource.division === "Resources for Everyone" ? "everyone" : "live";
-  let action;
-  if (!url) {
-    action = `<span class="resource-path">File coming soon</span>`;
-  } else if (ext === "html" || ext === "htm") {
-    action = `<button type="button" class="open-btn" data-open="${index}">Open resource</button>`;
-  } else if (ext === "pdf") {
-    action = `<a class="open-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener">Open PDF</a>`;
-  } else if (resource.external_url && !resource.file) {
-    action = `<a class="open-btn" href="${escapeHtml(url)}" target="_blank" rel="noopener">Open resource</a>`;
-  } else {
-    action = `<a class="open-btn" href="${escapeHtml(url)}" download>Download ${ext ? ext.toUpperCase() : "file"}</a>`;
-  }
-  return `
-    <article class="resource-card ${divisionClass}">
-      <div class="resource-meta">
-        <span class="chip type">${escapeHtml(resource.type || "Resource")}</span>
-        <span class="chip">${escapeHtml(resource.department || "")}</span>
-      </div>
-      <h3>${escapeHtml(resource.title || "Untitled resource")}</h3>
-      <p>${escapeHtml(resource.description || "")}</p>
-      <span class="resource-path">${escapeHtml(resource.division || "")} · ${escapeHtml(resource.production || "")}</span>
-      ${action}
-    </article>`;
+function openDepartment(divisionName, productionName, departmentName) {
+  const results = state.resources.filter((r) =>
+    r.division === divisionName && r.production === productionName && r.department === departmentName);
+  const body = results.length
+    ? `<div class="resource-grid">${results.map((r) => resourceCard(r, state.resources.indexOf(r))).join("")}</div>`
+    : `<div class="empty-state"><h3>Nothing here yet</h3><p>No resources have been published for ${escapeHtml(departmentName)} yet. Check back soon.</p></div>`;
+  showDrill(
+    crumb("Home", "home") + '<span class="crumb-sep">›</span>' + crumb(divisionName, "division") +
+      '<span class="crumb-sep">›</span>' + crumb(productionName, "production") +
+      '<span class="crumb-sep">›</span><span class="crumb-current">' + escapeHtml(departmentName) + "</span>",
+    departmentName,
+    "Manuals, checklists and guides for the " + departmentName + " — " + countLabel(results.length).toLowerCase() + ".",
+    body);
+  wireCrumbs({
+    home: showHome,
+    division: () => openDivision(divisionName),
+    production: () => openProduction(divisionName, productionName)
+  });
+  wireOpenButtons($("drill-body"));
 }
 
 function wireOpenButtons(container) {
   container.querySelectorAll("[data-open]").forEach((btn) => {
     btn.addEventListener("click", () => openHtmlResource(state.resources[Number(btn.dataset.open)]));
   });
-}
-
-/* Selecting a department focuses the page on that department only:
-   every other section hides until the selection is cleared. */
-function showDepartmentPanel(slug, division, production, department) {
-  const results = state.resources.filter((r) =>
-    r.division === division && r.production === production && r.department === department);
-  $("focus-breadcrumb").textContent = division + " · " + production;
-  $("focus-heading").textContent = department;
-  $("focus-count").textContent = results.length === 1 ? "1 resource" : results.length + " resources";
-  const body = $("focus-body");
-  body.innerHTML = results.length
-    ? `<div class="resource-grid">${results.map((r) => resourceCard(r, state.resources.indexOf(r))).join("")}</div>`
-    : `<div class="empty-state"><h3>Nothing here yet</h3><p>No resources have been published for ${escapeHtml(department)} yet. Check back soon, or clear the selection to browse everything.</p></div>`;
-  wireOpenButtons(body);
-  document.querySelectorAll(".hero, #everyone, #live-division, #content-division, #library")
-    .forEach((el) => { el.hidden = true; });
-  $("focus-view").hidden = false;
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function clearDepartmentFocus() {
-  $("focus-view").hidden = true;
-  document.querySelectorAll(".hero, #everyone, #live-division, #content-division, #library")
-    .forEach((el) => { el.hidden = false; });
-  document.querySelectorAll(".dept-select").forEach((s) => { s.value = ""; });
 }
 
 /* Resources for Everyone shows its two resources directly, in order:
@@ -443,10 +433,10 @@ $("filter-clear").addEventListener("click", clearFilters);
 $("brand-home").addEventListener("click", (event) => {
   event.preventDefault();
   clearFilters();
+  showHome();
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 $("viewer-close").addEventListener("click", closeViewer);
-$("focus-clear").addEventListener("click", clearDepartmentFocus);
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && !$("viewer").hidden) closeViewer();
 });

@@ -159,6 +159,7 @@ function countFor(division, production, department) {
 
 function renderDivisions() {
   for (const div of TAXONOMY) {
+    if (div.slug === "everyone") continue;
     const container = $(div.slug + "-productions");
     container.innerHTML = div.productions.map((prod) => `
       <article class="production-card">
@@ -166,7 +167,7 @@ function renderDivisions() {
         <p class="prod-desc">${escapeHtml(prod.description)}</p>
         <label class="dept-picker">
           <span>Choose a department</span>
-          <select class="dept-select" data-division="${escapeHtml(div.division)}" data-production="${escapeHtml(prod.name)}" aria-label="Choose a department in ${escapeHtml(prod.name)}">
+          <select class="dept-select" data-slug="${escapeHtml(div.slug)}" data-division="${escapeHtml(div.division)}" data-production="${escapeHtml(prod.name)}" aria-label="Choose a department in ${escapeHtml(prod.name)}">
             <option value="">Select department…</option>
             ${prod.departments.map((dept) => {
               const count = countFor(div.division, prod.name, dept);
@@ -180,14 +181,8 @@ function renderDivisions() {
   document.querySelectorAll(".dept-select").forEach((select) => {
     select.addEventListener("change", () => {
       if (!select.value) return;
-      state.division = select.dataset.division;
-      state.production = select.dataset.production;
-      state.department = select.value;
-      state.query = "";
-      $("search-input").value = "";
-      syncFilterControls();
-      renderLibrary();
-      $("library").scrollIntoView({ behavior: "smooth" });
+      showDepartmentPanel(select.dataset.slug, select.dataset.division,
+        select.dataset.production, select.value);
     });
   });
 }
@@ -264,13 +259,61 @@ function resourceCard(resource, index) {
     </article>`;
 }
 
+function wireOpenButtons(container) {
+  container.querySelectorAll("[data-open]").forEach((btn) => {
+    btn.addEventListener("click", () => openHtmlResource(state.resources[Number(btn.dataset.open)]));
+  });
+}
+
+/* Selecting a department opens its resources in a panel directly
+   beneath the production cards — no jump to the library at the bottom. */
+function showDepartmentPanel(slug, division, production, department) {
+  const panel = $(slug + "-panel");
+  if (!panel) return;
+  const results = state.resources.filter((r) =>
+    r.division === division && r.production === production && r.department === department);
+  panel.innerHTML = `
+    <div class="dept-panel-head">
+      <div>
+        <h3>${escapeHtml(department)}</h3>
+        <p>${escapeHtml(division)} · ${escapeHtml(production)} — ${results.length === 1 ? "1 resource" : results.length + " resources"}</p>
+      </div>
+      <button type="button" class="dept-panel-close">Close</button>
+    </div>
+    ${results.length
+      ? `<div class="resource-grid">${results.map((r) => resourceCard(r, state.resources.indexOf(r))).join("")}</div>`
+      : `<div class="empty-state"><h3>Nothing here yet</h3><p>No resources have been published for ${escapeHtml(department)} yet. Check back soon.</p></div>`}`;
+  panel.hidden = false;
+  wireOpenButtons(panel);
+  panel.querySelector(".dept-panel-close").addEventListener("click", () => {
+    panel.hidden = true;
+    panel.innerHTML = "";
+    document.querySelectorAll(`.dept-select[data-slug="${slug}"]`).forEach((s) => { s.value = ""; });
+  });
+  panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+/* Resources for Everyone shows its two resources directly, in order:
+   How to Use This Resource Centre first, then the Department Guide. */
+function renderEveryone() {
+  const grid = $("everyone-resources");
+  if (!grid) return;
+  const order = ["How to Use This Resource Centre", "CRC Production — Complete Department Guide"];
+  const results = state.resources
+    .filter((r) => r.division === "Resources for Everyone")
+    .sort((a, b) => {
+      const ai = order.indexOf(a.title), bi = order.indexOf(b.title);
+      return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+    });
+  grid.innerHTML = results.map((r) => resourceCard(r, state.resources.indexOf(r))).join("");
+  wireOpenButtons(grid);
+}
+
 function renderLibrary() {
   const results = filteredResources();
   const grid = $("resource-grid");
   grid.innerHTML = results.map((r) => resourceCard(r, state.resources.indexOf(r))).join("");
-  grid.querySelectorAll("[data-open]").forEach((btn) => {
-    btn.addEventListener("click", () => openHtmlResource(state.resources[Number(btn.dataset.open)]));
-  });
+  wireOpenButtons(grid);
 
   const total = state.resources.length;
   $("hero-stats").textContent = total === 0
@@ -363,6 +406,7 @@ async function loadLibrary() {
     state.resources = [];
   }
   renderDivisions();
+  renderEveryone();
   renderLibrary();
 }
 

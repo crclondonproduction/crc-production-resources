@@ -7,6 +7,17 @@
 
 const TAXONOMY = [
   {
+    division: "Resources for Everyone",
+    slug: "everyone",
+    productions: [
+      {
+        name: "Production Department",
+        description: "Guides and resources for the whole Production Department, whichever team you serve on — start here.",
+        departments: ["All Departments"]
+      }
+    ]
+  },
+  {
     division: "Live Division",
     slug: "live",
     productions: [
@@ -18,7 +29,7 @@ const TAXONOMY = [
       {
         name: "Broadcast Production",
         description: "Audio, visuals and lighting for the broadcast — livestreams and recorded services.",
-        departments: ["Broadcast Audio", "Broadcast Visuals", "Broadcast Lighting"]
+        departments: ["Broadcast Audio Department", "Broadcast Visuals Department", "Broadcast Lighting Department"]
       }
     ]
   },
@@ -221,7 +232,7 @@ function syncFilterControls() {
 function resourceCard(resource, index) {
   const url = safeUrl(resource);
   const ext = fileExtension(url);
-  const divisionClass = resource.division === "Content Division" ? "content" : "live";
+  const divisionClass = resource.division === "Content Division" ? "content" : resource.division === "Resources for Everyone" ? "everyone" : "live";
   let action;
   if (!url) {
     action = `<span class="resource-path">File coming soon</span>`;

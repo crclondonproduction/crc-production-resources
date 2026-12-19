@@ -1,1 +1,16 @@
-{"resources":[{"department":"Visual Department","description":"A short guide to finding manuals, checklists and reference charts across the Live and Content divisions.","division":"Live Division","external_url":"","file":"/uploads/how-to-use-this-resource-centre.html","keywords":"welcome, getting started, guide, help, resource centre","production":"Event Production","published":true,"title":"How to Use This Resource Centre","type":"Training Document"}]}
+{
+  "resources": [
+    {
+      "department": "All Departments",
+      "description": "A short guide to finding manuals, checklists and reference charts across the Production Department.",
+      "division": "Resources for Everyone",
+      "external_url": "",
+      "file": "/uploads/how-to-use-this-resource-centre.html",
+      "keywords": "welcome, getting started, guide, help, resource centre",
+      "production": "Production Department",
+      "published": true,
+      "title": "How to Use This Resource Centre",
+      "type": "Training Document"
+    }
+  ]
+}

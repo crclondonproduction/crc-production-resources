@@ -64,13 +64,15 @@ collections:
                 name: division
                 widget: select
                 options:
+                  - Resources for Everyone
                   - Live Division
                   - Content Division
               - label: Production
                 name: production
                 widget: select
-                hint: "Live Division: Event or Broadcast Production. Content Division: Creative or Film Production."
+                hint: "Resources for Everyone: Production Department. Live Division: Event or Broadcast Production. Content Division: Creative or Film Production."
                 options:
+                  - Production Department
                   - Event Production
                   - Broadcast Production
                   - Creative Production
@@ -80,12 +82,13 @@ collections:
                 widget: select
                 hint: Pick the department within the production you chose above.
                 options:
+                  - All Departments
                   - Audio Department
                   - Visual Department
                   - Lighting Department
-                  - Broadcast Audio
-                  - Broadcast Visuals
-                  - Broadcast Lighting
+                  - Broadcast Audio Department
+                  - Broadcast Visuals Department
+                  - Broadcast Lighting Department
                   - Social Media Department
                   - Web Design Department
                   - Photography Department

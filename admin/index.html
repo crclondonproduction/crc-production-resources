@@ -13,6 +13,17 @@
      Access is protected by GitHub sign-in: only GitHub accounts with
      write access to the crclondonproduction/crc-production-resources
      repository can sign in and make changes. See README.md. -->
+<script>window.CMS_MANUAL_INIT = true;</script>
 <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+<script>
+  // Same admin works on Netlify and Cloudflare Pages: point Decap's
+  // GitHub OAuth at whichever host is serving this page.
+  var host = window.location.hostname;
+  var config = {};
+  if (host.endsWith(".pages.dev")) {
+    config = { backend: { base_url: window.location.origin, auth_endpoint: "auth" } };
+  }
+  window.CMS.init({ config: config });
+</script>
 </body>
 </html>

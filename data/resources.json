@@ -1,16 +1,115 @@
 {
   "resources": [
     {
-      "department": "All Departments",
-      "description": "A short guide to finding manuals, checklists and reference charts across the Production Department.",
+      "keywords": "welcome, getting started, guide, help, resource centre",
       "division": "Resources for Everyone",
+      "published": true,
+      "department": "All Departments",
+      "title": "How to Use This Resource Centre",
+      "production": "Production Department",
+      "type": "Training Document",
       "external_url": "",
       "file": "/uploads/how-to-use-this-resource-centre.html",
-      "keywords": "welcome, getting started, guide, help, resource centre",
-      "production": "Production Department",
+      "description": "A short guide to finding manuals, checklists and reference charts across the Production Department."
+    },
+    {
+      "keywords": "department guide, structure, breakdown, divisions, teams, roles, production department",
+      "division": "Resources for Everyone",
       "published": true,
-      "title": "How to Use This Resource Centre",
-      "type": "Training Document"
+      "department": "All Departments",
+      "title": "CRC Production — Complete Department Guide",
+      "production": "Production Department",
+      "type": "Manual",
+      "file": "/uploads/crc_production_-_complete_department_guide.pdf",
+      "description": "The complete breakdown of the CRC Production Department — divisions, productions, departments and who does what."
+    },
+    {
+      "keywords": "ELAM, gallery, restoration, control room, broadcast visuals, checklist, restore, fix, nothing working, Patch, patch panel",
+      "division": "Live Division",
+      "published": true,
+      "department": "Broadcast Visuals Department",
+      "title": "Gallery Restoration Checklist (ELAM)",
+      "production": "Broadcast Production",
+      "type": "Checklist",
+      "file": "/uploads/crc_production_gallery_restoration_checklist.html",
+      "description": "If nothing works or is showing: the checklist to make the service work if ELAM changed everything for their use, and how to restore everything back to what we need. Follow the steps to fix the control room."
+    },
+    {
+      "keywords": "return streams, venue feeds, green room, confidence monitors, broadcast visuals, checklist, manual, setup",
+      "division": "Live Division",
+      "published": true,
+      "department": "Broadcast Visuals Department",
+      "title": "How To Set Up Return Streams / Venue Feeds",
+      "production": "Broadcast Production",
+      "type": "Checklist",
+      "file": "/uploads/setting_up_venue_feeds_return_streams.html",
+      "description": "Here you will find the checklist and manual to setting up venue feeds for green room and confidence monitors."
+    },
+    {
+      "keywords": "Claude, slides, ProPresenter, songs, scriptures, email AI, locally, presentations, visuals",
+      "division": "Live Division",
+      "published": true,
+      "department": "Visual Department",
+      "title": "How to Locally Create Slides Using Claude In House If the Email AI Fails",
+      "production": "Event Production",
+      "type": "Manual",
+      "file": "/uploads/create_slides_using_claude_locally.html",
+      "description": "Here you will find the instruction manual to create ProPresenter slides and presentations for songs and scriptures if the AI within our scriptures email does not work."
+    },
+    {
+      "keywords": "Bibles, ProPresenter, install, translations, NIV, AMP, KJV, MSG, NLT, AMPC, NKJV, free, scriptures, visuals",
+      "division": "Live Division",
+      "published": true,
+      "department": "Visual Department",
+      "title": "Installing Bibles On ProPresenter For Free",
+      "production": "Event Production",
+      "type": "Manual",
+      "file": "/uploads/installing_bibles_on_pp_for_free.html",
+      "description": "Here you will find the instruction manual to install the most common Bible translations that Pastor uses on a regular basis for free. Download the companion \"Bibles Installer (ZIP)\" resource for the installer files."
+    },
+    {
+      "keywords": "Bibles installer, ZIP, download, ProPresenter, translations, NIV, AMP, KJV, MSG, NLT, AMPC, NKJV",
+      "division": "Live Division",
+      "published": true,
+      "department": "Visual Department",
+      "title": "Bibles Installer (ZIP)",
+      "production": "Event Production",
+      "type": "Template",
+      "file": "/uploads/bibles_installer_0_b19y.zip",
+      "description": "The installer files for \"Installing Bibles On ProPresenter For Free\" — download, unzip and follow the manual. Contains the most common Bible translations Pastor uses."
+    },
+    {
+      "keywords": "ProPresenter, tutorials, tips, how to, Renewed Vision, training",
+      "division": "Live Division",
+      "published": true,
+      "department": "Visual Department",
+      "title": "ProPresenter Tutorials & Tips",
+      "production": "Event Production",
+      "type": "Training Document",
+      "external_url": "https://www.renewedvision.com/propresenter/tutorials",
+      "description": "For all things ProPresenter tutorials and how-tos, see the Renewed Vision tutorials website, where you can find explanations on any topic about ProPresenter and its features."
+    },
+    {
+      "keywords": "stream link, Resi, Parents and Babies, P&B, Smart TV, backup link, livestream",
+      "division": "Live Division",
+      "published": true,
+      "department": "Visual Department",
+      "title": "The Stream Link",
+      "production": "Event Production",
+      "type": "Technical Guide",
+      "file": "/uploads/crc_stream_link.html",
+      "description": "Here you will find the most secure and best stream link for use anywhere that you show your stream. For example, the Parents & Babies Smart TV. Please use this instead of the backup link."
+    },
+    {
+      "keywords": "slides AI, scriptures email, songs, presentations, ProPresenter, without Claude",
+      "division": "Live Division",
+      "published": true,
+      "department": "Visual Department",
+      "title": "Using Slides AI In Scriptures Email Without Claude",
+      "production": "Event Production",
+      "type": "Manual",
+      "file": "/uploads/create_slides_with_the_email_ai.html",
+      "description": "Here you will find the instruction manual on how to get AI to do your slides (songs & presentations) straight from within the scriptures email without installing Claude."
     }
   ]
 }

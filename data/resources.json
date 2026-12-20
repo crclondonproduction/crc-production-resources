@@ -28,11 +28,11 @@
       "division": "Live Division",
       "published": true,
       "department": "Broadcast Visuals Department",
-      "title": "Gallery Restoration Checklist (ELAM)",
+      "title": "Gallery Restoration Manual (ELAM)",
       "production": "Broadcast Production",
-      "type": "Checklist",
+      "type": "Manual",
       "file": "/uploads/crc_production_gallery_restoration_checklist.html",
-      "description": "If nothing works or is showing: the checklist to make the service work if ELAM changed everything for their use, and how to restore everything back to what we need. Follow the steps to fix the control room."
+      "description": "If nothing works or is showing: the manual to make the service work if ELAM changed everything for their use, and how to restore everything back to what we need. Follow the steps to fix the control room. You can also find the patch chart inside this manual."
     },
     {
       "keywords": "return streams, venue feeds, green room, confidence monitors, broadcast visuals, checklist, manual, setup",

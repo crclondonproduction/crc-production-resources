@@ -78,14 +78,14 @@ const TAXONOMY = [
    has no campus field and is treated as Central. */
 const CENTRAL_CAMPUS = "Central (All Campuses)";
 const CAMPUSES = [
+  CENTRAL_CAMPUS,
   "ELAM",
   "Sevenoaks",
   "Southfields",
   "Sawbridgeworth",
   "East Barnet",
   "Reading",
-  "Ashford",
-  CENTRAL_CAMPUS
+  "Ashford"
 ];
 function campusOf(resource) {
   if (resource.production !== "Event Production") return "";

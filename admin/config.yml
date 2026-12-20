@@ -111,6 +111,7 @@ collections:
                 default: Central (All Campuses)
                 hint: "Event Production only: pick the campus this resource is for, or Central (All Campuses) if it applies everywhere. Leave as Central for Broadcast, Creative and Film."
                 options:
+                  - Central (All Campuses)
                   - ELAM
                   - Sevenoaks
                   - Southfields
@@ -118,7 +119,6 @@ collections:
                   - East Barnet
                   - Reading
                   - Ashford
-                  - Central (All Campuses)
               - label: Resource type
                 name: type
                 widget: select

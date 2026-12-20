@@ -72,6 +72,26 @@ const TAXONOMY = [
   }
 ];
 
+/* Event Production departments are split by campus. Resources that
+   apply everywhere sit under Central (All Campuses) — including every
+   Event Production resource published before campuses existed, which
+   has no campus field and is treated as Central. */
+const CENTRAL_CAMPUS = "Central (All Campuses)";
+const CAMPUSES = [
+  "ELAM",
+  "Sevenoaks",
+  "Southfields",
+  "Sawbridgeworth",
+  "East Barnet",
+  "Reading",
+  "Ashford",
+  CENTRAL_CAMPUS
+];
+function campusOf(resource) {
+  if (resource.production !== "Event Production") return "";
+  return CAMPUSES.includes(resource.campus) ? resource.campus : CENTRAL_CAMPUS;
+}
+
 const RESOURCE_TYPES = [
   "Manual",
   "Technical Guide",
@@ -88,6 +108,7 @@ const state = {
   division: "",
   production: "",
   department: "",
+  campus: "",
   type: ""
 };
 
@@ -137,6 +158,7 @@ function matchesQuery(resource, query) {
     resource.division,
     resource.production,
     resource.department,
+    campusOf(resource),
     resource.type
   ].join(" ").toLowerCase();
   return query.toLowerCase().split(/\s+/).filter(Boolean)
@@ -148,6 +170,7 @@ function filteredResources() {
     (!state.division || r.division === state.division) &&
     (!state.production || r.production === state.production) &&
     (!state.department || r.department === state.department) &&
+    (!state.campus || campusOf(r) === state.campus) &&
     (!state.type || r.type === state.type) &&
     matchesQuery(r, state.query)
   );
@@ -162,11 +185,12 @@ function countFor(division, production, department) {
 /* Layered navigation: Division -> Production -> Department -> resources.
    Each layer shows only its choices, with descriptions and a Select
    button; breadcrumbs step back up. */
-function countWhere(division, production, department) {
+function countWhere(division, production, department, campus) {
   return state.resources.filter((r) =>
     (!division || r.division === division) &&
     (!production || r.production === production) &&
-    (!department || r.department === department)).length;
+    (!department || r.department === department) &&
+    (!campus || campusOf(r) === campus)).length;
 }
 function countLabel(n) {
   return n === 0 ? "Coming soon" : n === 1 ? "1 resource" : n + " resources";
@@ -255,26 +279,63 @@ function openProduction(divisionName, productionName) {
 }
 
 function openDepartment(divisionName, productionName, departmentName) {
+  if (productionName === "Event Production") {
+    const body = `<div class="production-grid">${CAMPUSES.map((campus) =>
+      choiceCard("accent-live", campus,
+        campus === CENTRAL_CAMPUS
+          ? "Resources that apply at every campus — the standard way we do things across CRC."
+          : "Manuals, checklists and guides specific to the " + campus + " campus " + departmentName + ".",
+        countWhere(divisionName, productionName, departmentName, campus),
+        `data-campus="${escapeHtml(campus)}"`)
+    ).join("")}</div>`;
+    showDrill(
+      crumb("Home", "home") + '<span class="crumb-sep">›</span>' + crumb(divisionName, "division") +
+        '<span class="crumb-sep">›</span>' + crumb(productionName, "production") +
+        '<span class="crumb-sep">›</span><span class="crumb-current">' + escapeHtml(departmentName) + "</span>",
+      departmentName,
+      "Choose your campus — or Central (All Campuses) for resources that apply everywhere.",
+      body);
+    wireCrumbs({
+      home: showHome,
+      division: () => openDivision(divisionName),
+      production: () => openProduction(divisionName, productionName)
+    });
+    document.querySelectorAll("#drill-body .choice-select").forEach((btn) => {
+      btn.addEventListener("click", () => openCampus(divisionName, productionName, departmentName, btn.dataset.campus));
+    });
+    return;
+  }
+  showDepartmentResources(divisionName, productionName, departmentName, "");
+}
+
+function openCampus(divisionName, productionName, departmentName, campus) {
+  showDepartmentResources(divisionName, productionName, departmentName, campus);
+}
+
+function showDepartmentResources(divisionName, productionName, departmentName, campus) {
   const results = state.resources.filter((r) =>
-    r.division === divisionName && r.production === productionName && r.department === departmentName);
+    r.division === divisionName && r.production === productionName && r.department === departmentName &&
+    (!campus || campusOf(r) === campus));
+  const heading = campus ? departmentName + " — " + campus : departmentName;
   const body = results.length
     ? `<div class="resource-grid">${results.map((r) => resourceCard(r, state.resources.indexOf(r))).join("")}</div>`
-    : `<div class="empty-state"><h3>Nothing here yet</h3><p>No resources have been published for ${escapeHtml(departmentName)} yet. Check back soon.</p></div>`;
-  showDrill(
-    crumb("Home", "home") + '<span class="crumb-sep">›</span>' + crumb(divisionName, "division") +
-      '<span class="crumb-sep">›</span>' + crumb(productionName, "production") +
-      '<span class="crumb-sep">›</span><span class="crumb-current">' + escapeHtml(departmentName) + "</span>",
-    departmentName,
-    "Manuals, checklists and guides for the " + departmentName + " — " + countLabel(results.length).toLowerCase() + ".",
+    : `<div class="empty-state"><h3>Nothing here yet</h3><p>No resources have been published for ${escapeHtml(heading)} yet. Check back soon.</p></div>`;
+  let crumbs = crumb("Home", "home") + '<span class="crumb-sep">›</span>' + crumb(divisionName, "division") +
+    '<span class="crumb-sep">›</span>' + crumb(productionName, "production") + '<span class="crumb-sep">›</span>';
+  crumbs += campus
+    ? crumb(departmentName, "department") + '<span class="crumb-sep">›</span><span class="crumb-current">' + escapeHtml(campus) + "</span>"
+    : '<span class="crumb-current">' + escapeHtml(departmentName) + "</span>";
+  showDrill(crumbs, heading,
+    "Manuals, checklists and guides for the " + heading + " — " + countLabel(results.length).toLowerCase() + ".",
     body);
   wireCrumbs({
     home: showHome,
     division: () => openDivision(divisionName),
-    production: () => openProduction(divisionName, productionName)
+    production: () => openProduction(divisionName, productionName),
+    department: () => openDepartment(divisionName, productionName, departmentName)
   });
   wireOpenButtons($("drill-body"));
 }
-
 
 function fillSelect(select, values, keepValue) {
   const current = keepValue ? select.value : "";
@@ -316,6 +377,7 @@ function syncFilterControls() {
   $("filter-production").value = state.production;
   fillSelect($("filter-department"), departmentsFor(state.division, state.production), false);
   $("filter-department").value = state.department;
+  $("filter-campus").value = state.campus;
   $("filter-type").value = state.type;
 }
 
@@ -382,7 +444,7 @@ function resourceCard(resource, index) {
       </div>
       <h3>${escapeHtml(resource.title || "Untitled resource")}</h3>
       <p>${escapeHtml(resource.description || "")}</p>
-      <span class="resource-path">${escapeHtml(resource.division || "")} · ${escapeHtml(resource.production || "")}</span>
+      <span class="resource-path">${escapeHtml([resource.division, resource.production, campusOf(resource)].filter(Boolean).join(" · "))}</span>
       ${action}
     </article>`;
 }
@@ -480,6 +542,7 @@ function clearFilters() {
   state.division = "";
   state.production = "";
   state.department = "";
+  state.campus = "";
   state.type = "";
   $("search-input").value = "";
   syncFilterControls();
@@ -488,6 +551,7 @@ function clearFilters() {
 
 async function loadLibrary() {
   fillSelect($("filter-division"), TAXONOMY.map((d) => d.division), false);
+  fillSelect($("filter-campus"), CAMPUSES, false);
   fillSelect($("filter-type"), RESOURCE_TYPES, false);
   syncFilterControls();
   renderDivisions();
@@ -533,6 +597,10 @@ $("filter-production").addEventListener("change", (event) => {
 });
 $("filter-department").addEventListener("change", (event) => {
   state.department = event.target.value;
+  renderLibrary();
+});
+$("filter-campus").addEventListener("change", (event) => {
+  state.campus = event.target.value;
   renderLibrary();
 });
 $("filter-type").addEventListener("change", (event) => {

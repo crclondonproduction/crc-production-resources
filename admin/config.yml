@@ -49,7 +49,7 @@ collections:
           - label: Resources
             name: resources
             widget: list
-            summary: "{{title}} — {{production}} / {{department}}"
+            summary: "{{title}} — {{production}} / {{department}} / {{campus}}"
             label_singular: Resource
             fields:
               - label: Resource title
@@ -104,6 +104,21 @@ collections:
                   - Props Department
                   - Locations Department
                   - Post-Production Department
+              - label: Campus (Event Production only)
+                name: campus
+                widget: select
+                required: false
+                default: Central (All Campuses)
+                hint: "Event Production only: pick the campus this resource is for, or Central (All Campuses) if it applies everywhere. Leave as Central for Broadcast, Creative and Film."
+                options:
+                  - ELAM
+                  - Sevenoaks
+                  - Southfields
+                  - Sawbridgeworth
+                  - East Barnet
+                  - Reading
+                  - Ashford
+                  - Central (All Campuses)
               - label: Resource type
                 name: type
                 widget: select
